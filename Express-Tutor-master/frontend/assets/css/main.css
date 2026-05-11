@@ -1,0 +1,21 @@
+/* Reset & Base style */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+@import url('authModals.css');
+
+/* Header */
+@import url('header.css');
+
+@import url('footer.css');
+
+/* Trang chủ */
+@import url('home.css');
+/* Trang môn học */
+@import url('subject.css');
+
+@import url('emulation.css');
+
+@import url('ranking.css');
+
+@import url('contact.css');
+
+@import url('file.css');

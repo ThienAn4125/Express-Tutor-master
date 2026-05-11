@@ -1,0 +1,201 @@
+/* ===== PAGE ===== */
+.class-page {
+    padding: 20px 20px;
+    font-family: 'Poppins', sans-serif;
+    color: #2b2b2b;
+    background: #e3f2fd;
+    min-height: 100vh;
+}
+
+/* ===== FILTER FORM ===== */
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+    background: #fff;
+    padding: 20px 25px;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+.filter-form .filter-item {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 200px;
+    min-width: 150px;
+}
+.filter-form label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1565c0;
+}
+.filter-form input[type="text"], 
+.filter-form select {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: #fff;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+.filter-form input[type="text"]:focus, 
+.filter-form select:focus {
+    border-color: #42a5f5;
+    outline: none;
+    box-shadow: 0 0 6px rgba(66,165,245,0.3);
+}
+.filter-form .btn-search {
+    align-self: flex-end;
+    margin-top: 24px;
+    background: linear-gradient(135deg,#42a5f5,#1976d2);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.filter-form .btn-search:hover {
+    background: linear-gradient(135deg,#1976d2,#42a5f5);
+}
+
+/* ===== CARD & DETAIL ===== */
+.class-detail, .class-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border-left: 6px solid #42a5f5;
+}
+.class-detail:hover, .class-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* ===== TITLES ===== */
+.class-detail h2, .class-card h3 {
+    color: #1565c0;
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+}
+.class-detail p, .class-card p {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* ===== HIGHLIGHT ===== */
+.class-detail p strong, .class-card p strong {
+    color: #1976d2;
+}
+.class-detail p span, .class-card p span {
+    font-weight: 600;
+    color: #1565c0;
+}
+
+/* ===== CLASS ACTIONS ===== */
+.class-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    color: #fff;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    text-align: center;
+}
+.btn-back { background: linear-gradient(135deg,#1976d2,#42a5f5);}
+.btn-back:hover { background: linear-gradient(135deg,#1565c0,#64b5f6);}
+.btn-join { background: linear-gradient(135deg,#4fc3f7,#0288d1);}
+.btn-join:hover { background: linear-gradient(135deg,#0288d1,#4fc3f7);}
+.btn-check { background: linear-gradient(135deg,#64b5f6,#1976d2);}
+.btn-check:hover { background: linear-gradient(135deg,#1976d2,#64b5f6);}
+.btn.disabled {
+    background:#ccc;
+    cursor:not-allowed;
+    opacity:0.7;
+}
+
+/* ===== CLASS LIST ===== */
+.class-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+.class-card.closed {
+    opacity: 0.6;
+    pointer-events: none;
+    filter: grayscale(0.4);
+}
+/* ===== CLASS LIST TITLE ===== */
+.class-list-title {
+    text-align: center; /* căn giữa toàn bộ */
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1565c0;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* khoảng cách giữa icon và chữ */
+}
+
+.class-list-title i {
+    color: #42a5f5; /* màu icon nổi bật */
+    font-size: 2rem; /* có thể to hơn chữ */
+}
+/* ===== LỊCH HỌC HIỂN THỊ ===== */
+.class-card p:nth-of-type(4), .class-detail p:nth-of-type(4) {
+    background: #e1f5fe;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #0288d1;
+}
+
+/* ===== TOAST ===== */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1976d2;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    z-index: 99999;
+}
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.toast.success { background: #4caf50; }
+.toast.error { background: #f44336; }
+.toast.info { background: #2196f3; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    .class-actions { flex-direction: column; }
+    .btn { width: 100%; }
+    .filter-form { flex-direction: column; }
+    .filter-form .filter-item { width: 100%; }
+    .filter-form .btn-search { width: 100%; margin-top: 10px; }
+}

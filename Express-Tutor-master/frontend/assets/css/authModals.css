@@ -1,0 +1,220 @@
+/* ===========================
+MODERN AUTH MODAL (Refined Style)
+=========================== */
+
+/* Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal Box */
+.auth-modal {
+  background: #ffffff;
+  border-radius: 24px;
+  width: 420px;
+  max-width: 95%;
+  max-height: 90vh;
+  padding: 36px 32px 32px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: popIn 0.35s cubic-bezier(0.25,1,0.5,1) forwards;
+  box-shadow: 0 14px 50px rgba(0, 64, 128, 0.15);
+}
+
+/* Pop-in animation */
+@keyframes popIn {
+  from { transform: scale(0.85) translateY(-15px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Close Icon (FontAwesome recommended) */
+.close-modal {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 1.5rem;
+  color: #1976d2;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+.close-modal:hover {
+  color: #42a5f5;
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* Form Container */
+.auth-form {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-right: 6px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+.auth-form.active {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scrollbar */
+.auth-form::-webkit-scrollbar {
+  width: 6px;
+}
+.auth-form::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg,#42a5f5,#1976d2);
+  border-radius: 4px;
+}
+.auth-form::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg,#64b5f6,#1565c0);
+}
+
+/* Heading */
+.auth-form h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg,#1976d2,#42a5f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: #1976d2; /* fallback */
+  display: inline-block;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+.auth-form h2::after {
+  content:"";
+  display:block;
+  width:70px;
+  height:3px;
+  margin:12px auto 0;
+  border-radius:2px;
+  background: linear-gradient(90deg,#42a5f5,#1976d2);
+}
+
+/* Input Fields */
+.form-group {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.form-group label {
+  font-size:0.95rem;
+  font-weight:600;
+  color:#0d47a1;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding:12px 15px;
+  border:1.5px solid rgba(25,118,210,0.25);
+  border-radius:12px;
+  background:rgba(245,245,255,0.95);
+  font-size:1rem;
+  transition: all 0.25s ease;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color:#1976d2;
+  background:#fff;
+  box-shadow:0 6px 18px rgba(25,118,210,0.18);
+  outline:none;
+}
+
+/* Role-specific Forms */
+.role-form {
+  display:none;
+  background: rgba(240,248,255,0.6);
+  border: 1px solid rgba(25,118,210,0.18);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-top:8px;
+}
+.role-form.active {
+  display:block;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg,#42a5f5,#1976d2);
+  color:#fff;
+  border:none;
+  padding:14px 0;
+  border-radius:12px;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  transition: all 0.25s ease;
+  margin-top:10px;
+  box-shadow:0 6px 18px rgba(25,118,210,0.2);
+}
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:0 10px 22px rgba(25,118,210,0.25);
+  background: linear-gradient(135deg,#1565c0,#64b5f6);
+}
+
+/* Links */
+p {
+  text-align:center;
+  margin-top:14px;
+  color:#555;
+  font-size:0.95rem;
+}
+p a {
+  color:#1976d2;
+  font-weight:600;
+  transition: color 0.2s ease;
+}
+p a:hover {
+  color:#0d47a1;
+  text-decoration:underline;
+}
+
+/* Messages */
+.error-message,
+.success-message {
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:0.95rem;
+  text-align:center;
+  font-weight:500;
+  margin-bottom:6px;
+}
+.error-message {
+  background: rgba(255,77,77,0.08);
+  color:#c62828;
+  border:1px solid rgba(255,77,77,0.2);
+}
+.success-message {
+  background: rgba(67,160,71,0.08);
+  color:#2e7d32;
+  border:1px solid rgba(67,160,71,0.2);
+}
+
+/* Responsive */
+@media(max-width:480px){
+  .auth-modal { width:92%; padding:28px 20px; }
+  .auth-form h2 { font-size:1.55rem; }
+}

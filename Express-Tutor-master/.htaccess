@@ -1,0 +1,6 @@
+RewriteEngine On
+RewriteBase /TUTOR_EXPRESS/
+RewriteCond %{REQUEST_URI} !^/TUTOR_EXPRESS/backend/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-zA-Z0-9_-]+)/?$ index.php?page=$1 [L,QSA]

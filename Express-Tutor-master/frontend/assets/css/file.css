@@ -1,0 +1,59 @@
+.files-container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.file-list-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1565c0;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.file-list-title i {
+    color: #42a5f5;
+    font-size: 2rem;
+}
+
+.file-item {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  transition: all 0.2s ease;
+}
+
+.file-item:hover {
+  background: #eef6ff;
+  transform: scale(1.01);
+}
+
+.file-title {
+  font-weight: bold;
+  font-size: 1.1em;
+  color: #0056b3;
+  text-decoration: none;
+}
+
+.file-title:hover {
+  text-decoration: underline;
+}
+
+.file-meta {
+  font-size: 0.9em;
+  color: #555;
+  margin-top: 5px;
+}
+
+.file-description {
+  margin-top: 10px;
+  color: #333;
+}

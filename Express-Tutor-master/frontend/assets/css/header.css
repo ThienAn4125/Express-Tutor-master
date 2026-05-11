@@ -1,0 +1,274 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html, body {
+  overflow-x: hidden;
+  background-color: #f7f9fc;
+}
+
+/* ===== HEADER ===== */
+.main-header {
+  background: linear-gradient(to right, #1e3c72, #2a5298);
+  color: #fff;
+  padding: 12px 18px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  transition: transform 0.3s ease;
+}
+
+.logo img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(4); /* Giữ màu logo gốc */
+  border-radius: 6px;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo a{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #ffeb3b; 
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  text-shadow: none;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== NAV MENU ===== */
+.nav-menu ul {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-menu li {
+  display: flex;
+  align-items: center;
+}
+
+.nav-menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.97rem;
+  transition: color 0.3s, text-shadow 0.3s, border-bottom 0.3s;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  position: relative;
+}
+
+.nav-menu a i {
+  font-size: 1.05rem;
+  line-height: 1;
+  position: relative;
+  top: 1px;
+}
+
+/* Hover + Active */
+.nav-menu a:hover,
+.nav-menu .active {
+  color: #ffca28;
+  text-shadow: 0 0 6px rgba(255, 202, 40, 0.6);
+  border-bottom: 2px solid #ffca28;
+}
+
+/* Hover underline effect */
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #ffca28;
+  transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu .active::after {
+  width: 100%;
+}
+
+/* ===== USER SECTION ===== */
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.user-section a,
+.user-section span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s, text-shadow 0.3s;
+  cursor: pointer;
+}
+
+.user-section a:hover {
+  color: #ffca28;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+/* ===== MENU TOGGLE (Mobile) ===== */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Toggle animation */
+.menu-toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 992px) {
+  .header-inner {
+    gap: 20px;
+  }
+
+  .nav-menu ul {
+    gap: 20px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    background: #2a5298;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  /* Khi JS thêm .active */
+  .nav-menu.active ul {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .user-section {
+    margin-top: 10px;
+    justify-content: center;
+  }
+
+  .logo img {
+    height: 48px;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+}
+.user-dropdown {
+    display: none; 
+    position: absolute;
+    top: 60px; 
+    right: 10px;
+    width: 20vw; 
+    min-width: 150px;
+    max-width: 250px;
+    max-height: 60vh;       /* nếu nội dung quá dài thì max 60% chiều cao màn hình */
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    padding: 15px;
+    z-index: 999;
+
+    /* tự xuống dòng khi tên/email dài */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+
+    /* scroll khi quá cao */
+    overflow-y: auto;
+}
+
+.user-dropdown a {
+    display: block;             /* mỗi link 1 dòng */
+    margin-top: 10px;
+    text-decoration: none;
+    color: #333;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.user-dropdown p {
+    margin: 5px 0;
+    font-size: 14px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}

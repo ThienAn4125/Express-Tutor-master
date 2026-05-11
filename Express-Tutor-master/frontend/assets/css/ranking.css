@@ -1,0 +1,76 @@
+/* ===== Ranking Page ===== */
+.ranking-container {
+  width: 80%;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  font-family: "Segoe UI", sans-serif;
+}
+
+.ranking-container h2 {
+  text-align: center;
+  color: #004080;
+  margin: 30px 0 15px;
+  font-size: 26px;
+}
+
+.ranking-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 40px;
+}
+
+.ranking-table th, .ranking-table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  font-size: 16px;
+}
+
+.ranking-table th {
+  background-color: #007bff;
+  color: white;
+}
+
+.ranking-table tr:nth-child(1) {
+  background: #fff6c2;
+  font-weight: bold;
+}
+.ranking-table tr:nth-child(2) {
+  background: #e0e0e0;
+}
+.ranking-table tr:nth-child(3) {
+  background: #ffe0b2;
+}
+
+.ranking-table tr:hover {
+  background-color: #f1f8ff;
+  transition: 0.2s;
+}
+
+.ranking-table tr.top1 {
+  background: gold;
+  font-weight: bold;
+}
+
+.ranking-table tr.top2 {
+  background: silver;
+  font-weight: bold;
+}
+
+.ranking-table tr.top3 {
+  background: #cd7f32;
+  font-weight: bold;
+}
+
+.ranking-split {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+
+.ranking-split > div {
+  flex: 1;
+}

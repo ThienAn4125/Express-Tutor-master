@@ -1,0 +1,20 @@
+footer {
+  background-color: #1e3c72; /* màu nền xanh đậm */  
+  text-align: center;        /* căn giữa chữ */
+  padding: 20px 0;           /* khoảng cách trên dưới */
+  font-size: 14px;
+}
+
+footer p {
+  color: #ffffff;            /* màu chữ trắng */
+  margin: 0;
+}
+
+footer a {
+  color: #ffcc00;            /* màu link nổi bật */
+  text-decoration: none;     /* bỏ gạch chân */
+}
+
+footer a:hover {
+  text-decoration: underline; /* gạch chân khi hover */
+}
